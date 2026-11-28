@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>支援機関用 お申し込み｜ておとりあって</title>
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--ink:#2b2019;--sub:#6f6055;--line:#e3d8cd;--accent:#6b4fa0;--soft:#efeaf7;--err:#b3261e;--err-soft:#fbe3e1;--ok:#2f7d4a;--ok-soft:#dcefe2}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;font-size:16px;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 48px}
+header b{font-size:18px} header small{display:block;color:var(--sub);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin:14px 0}
+h1{font-size:20px;margin:0 0 6px} h2{font-size:16px;margin:0 0 10px;color:var(--accent)}
+p{margin:0 0 8px} .muted{color:var(--sub);font-size:14px}
+.field{margin:0 0 14px}
+.field>label,.lbl{display:block;font-weight:700;margin-bottom:5px}
+.req{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--accent);border-radius:5px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.hint{font-size:13px;color:var(--sub);margin:-2px 0 5px}
+input[type=text],input[type=tel],input[type=email],input[type=password],select,textarea{font:inherit;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+textarea{min-height:100px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid #d8ccef;border-color:var(--accent)}
+.choices{display:flex;flex-wrap:wrap;gap:6px}
+.choices label{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff;cursor:pointer;font-weight:500}
+.choices input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+.choices label:has(input:checked){border-color:var(--accent);background:var(--soft)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:480px){.grid2{grid-template-columns:1fr}}
+.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:17px;padding:13px;border:0;border-radius:12px;background:var(--accent);color:#fff;cursor:pointer}
+.btn:disabled{opacity:.55}
+.alert{border-radius:10px;padding:11px 14px;margin:12px 0;font-weight:700}
+.alert.err{background:var(--err-soft);color:var(--err)} .alert.ok{background:var(--ok-soft);color:var(--ok)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><b>NPO法人 ておとりあって</b><small>支援機関・行政のご担当者様用 お申し込み</small></header>
+
+  <!-- 合言葉 -->
+  <section id="gate" class="card">
+    <h1>合言葉の入力</h1>
+    <p class="muted">ておとりあってからお知らせした合言葉を入力してください。</p>
+    <form id="gateForm">
+      <div class="field"><input type="password" id="code" autocomplete="off" required></div>
+      <button class="btn" type="submit">次へ</button>
+    </form>
+    <div id="gateMsg"></div>
+  </section>
+
+  <!-- 申込フォーム -->
+  <form id="form" hidden>
+    <section class="card">
+      <h1>ご依頼の種類</h1>
+      <div class="choices">
+        <label><input type="radio" name="kind" value="food" checked>食料支援</label>
+        <label><input type="radio" name="kind" value="event">イベントへの参加</label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>ご担当者様</h2>
+      <div class="field"><label for="org">機関名・部署名<span class="req">必須</span></label><input type="text" id="org" name="org" required></div>
+      <div class="grid2">
+        <div class="field"><label for="person">ご担当者名<span class="req">必須</span></label><input type="text" id="person" name="person" required></div>
+        <div class="field"><label for="contact">ご連絡先（電話）<span class="req">必須</span></label><input type="tel" id="contact" name="contact" required></div>
+      </div>
+      <p class="muted">次回から入力を省けるよう、この端末に保存されます。</p>
+    </section>
+
+    <section class="card">
+      <h2>ご本人様</h2>
+      <div class="grid2">
+        <div class="field"><label for="name">お名前（フルネーム）<span class="req">必須</span></label><input type="text" id="name" name="name" required></div>
+        <div class="field food"><label for="kana">フリガナ</label><input type="text" id="kana" name="kana"></div>
+      </div>
+      <div class="grid2 food">
+        <div class="field"><label for="age">年齢</label><input type="text" id="age" name="age" inputmode="numeric"></div>
+        <div class="field"><span class="lbl">性別</span>
+          <div class="choices"><label><input type="radio" name="gender" value="男性">男性</label><label><input type="radio" name="gender" value="女性">女性</label><label><input type="radio" name="gender" value="回答しない">回答しない</label></div></div>
+      </div>
+      <div class="field"><label for="address">住所</label><input type="text" id="address" name="address"></div>
+      <div class="field"><label for="phone">ご本人の電話番号<span class="req food-req">必須</span></label>
+        <p class="hint">ご本人に電話がない場合は、ご担当者様の番号をご記入ください</p>
+        <input type="tel" id="phone" name="phone"></div>
+      <div class="field food"><label for="family">同居家族</label><p class="hint">続柄・年齢（例：母 30歳、長男 5歳）。いない場合は「なし」</p><textarea id="family" name="family" style="min-height:64px"></textarea></div>
+      <div class="field food"><span class="lbl">収入状況（いくつでも）</span><div class="choices" id="income"></div></div>
+    </section>
+
+    <section class="card food">
+      <h2>食料支援</h2>
+      <div class="field"><label for="reason">現在の生活状況および支援が必要な理由<span class="req">必須</span></label>
+        <p class="hint">受け取りのご希望（日時・ご担当者様が受け取るかどうか など）もあればご記入ください</p>
+        <textarea id="reason" name="reason"></textarea></div>
+    </section>
+
+    <section class="card event" hidden>
+      <h2>イベント</h2>
+      <div class="field"><span class="lbl">参加するイベント<span class="req">必須</span></span><div id="events"></div></div>
+      <div class="field"><span class="lbl">世帯構成</span>
+        <div class="grid3">
+          <label><span class="lbl">大人</span><select name="adults" id="adults"></select></label>
+          <label><span class="lbl">子ども</span><select name="children" id="children"></select></label>
+          <label><span class="lbl">ペット</span><select name="pets" id="pets"></select></label>
+        </div></div>
+      <div class="field"><span class="lbl">現在お困りのこと（いくつでも）</span><div class="choices" id="troubles"></div></div>
+      <div class="field"><span class="lbl">希望する支援（いくつでも）</span><div class="choices" id="wants"></div></div>
+      <div class="field"><label for="other">その他</label><textarea id="other" name="other" style="min-height:70px"></textarea></div>
+    </section>
+
+    <div id="msg"></div>
+    <button class="btn" type="submit" id="sendBtn">送信する</button>
+  </form>
+
+  <section id="done" class="card" hidden>
+    <h1>受け付けました</h1>
+    <div class="alert ok" id="doneMsg"></div>
+    <button class="btn" type="button" id="again">続けて別の方を申し込む</button>
+  </section>
+</div>
+
+<script>
+/* ===== 設定（設定手順書のとおりに書きかえてください） ===== */
+const API_URL = 'ここにGoogle Apps ScriptのウェブアプリURLを貼る';
+/* ======================================================== */
+
+const INCOME = ['給与・パート','年金','障害年金','生活保護','児童扶養手当','失業中・無職','その他'];
+const TROUBLE = ['食費','仕事','住居','子育て','今後の生活','孤独感','その他'];
+const WANT = ['食料支援','生活相談','居住支援','交流会','その他'];
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WD = '日月火水木金土';
+const fmtDate = iso => { const [y,m,d]=iso.split('-').map(Number); return `${m}月${d}日（${WD[new Date(Date.UTC(y,m-1,d)).getUTCDay()]}）`; };
+let CODE = '', EVENTS = [];
+
+async function api(body){
+  const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(body) });
+  const j = await res.json();
+  if (!j.ok) throw new Error(j.error || '送信できませんでした');
+  return j;
+}
+const store = { get(k){ try { return localStorage.getItem(k) || ''; } catch(e) { return ''; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e) {} } };
+const checks = (el, name, opts) => { $(el).innerHTML = opts.map(o=>`<label><input type="checkbox" name="${name}" value="${esc(o)}">${esc(o)}</label>`).join(''); };
+const nums = (el, def) => { $(el).innerHTML = Array.from({length:11},(_,n)=>`<option value="${n}" ${n===def?'selected':''}>${n===10?'10以上':n}</option>`).join(''); };
+
+function setKind(){
+  const ev = new FormData($('#form')).get('kind') === 'event';
+  document.querySelectorAll('.food').forEach(x => x.hidden = ev);
+  document.querySelectorAll('.event').forEach(x => x.hidden = !ev);
+  document.querySelectorAll('.food-req').forEach(x => x.hidden = ev);
+}
+
+$('#gateForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const code = $('#code').value.trim();
+  $('#gateMsg').innerHTML = '';
+  try {
+    const r = await api({ action: 'agencyInit', code });
+    CODE = code; EVENTS = r.events || [];
+    $('#events').innerHTML = EVENTS.length
+      ? `<div class="choices" style="flex-direction:column;align-items:stretch">${EVENTS.map((ev,i)=>`<label><input type="radio" name="eventId" value="${esc(ev.id)}" ${i===0?'checked':''}>${esc(fmtDate(ev.date))}　${esc(ev.name)}（${esc(ev.time)}）</label>`).join('')}</div>`
+      : '<p class="muted">いま受付中のイベントはありません。</p>';
+    $('#gate').hidden = true; $('#form').hidden = false;
+  } catch (err) { $('#gateMsg').innerHTML = `<div class="alert err">${esc(err.message)}</div>`; }
+});
+
+$('#form').addEventListener('change', e => { if (e.target.name === 'kind') setKind(); });
+
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const fd = new FormData($('#form')), v = n => (fd.get(n) || '').toString().trim(), all = n => fd.getAll(n);
+  const kind = v('kind');
+  if (kind === 'food' && !v('phone')) { showMsg('電話番号を入力してください'); return; }
+  if (kind === 'food' && !v('reason')) { showMsg('「現在の生活状況および支援が必要な理由」を入力してください'); return; }
+  if (kind === 'event' && !v('eventId')) { showMsg('イベントを選んでください'); return; }
+  ['org','person','contact'].forEach(k => store.set('teo_agency_' + k, v(k)));
+  const body = {
+    action: 'agency', code: CODE, kind,
+    agency: { org: v('org'), person: v('person'), contact: v('contact') },
+    profile: { name: v('name'), kana: v('kana'), age: v('age'), gender: v('gender'), address: v('address'), phone: v('phone'), family: v('family'), income: all('income') },
+    reason: v('reason'), eventId: v('eventId'), adults: v('adults'), children: v('children'), pets: v('pets'),
+    troubles: all('troubles'), wants: all('wants'), other: v('other')
+  };
+  const btn = $('#sendBtn'); btn.disabled = true; btn.textContent = '送信しています…'; $('#msg').innerHTML = '';
+  try {
+    const r = await api(body);
+    $('#doneMsg').textContent = r.message;
+    $('#form').hidden = true; $('#done').hidden = false; window.scrollTo(0, 0);
+  } catch (err) { showMsg(err.message); }
+  finally { btn.disabled = false; btn.textContent = '送信する'; }
+});
+
+function showMsg(t){ $('#msg').innerHTML = `<div class="alert err">${esc(t)}</div>`; $('#msg').scrollIntoView({ behavior:'smooth', block:'center' }); }
+
+$('#again').addEventListener('click', () => {
+  const keep = ['org','person','contact'].map(k => [k, $('#'+k).value]);
+  $('#form').reset(); keep.forEach(([k,val]) => $('#'+k).value = val);
+  nums('#adults',1); nums('#children',0); nums('#pets',0); setKind();
+  $('#done').hidden = true; $('#form').hidden = false; window.scrollTo(0, 0);
+});
+
+checks('#income','income',INCOME); checks('#troubles','troubles',TROUBLE); checks('#wants','wants',WANT);
+nums('#adults',1); nums('#children',0); nums('#pets',0);
+['org','person','contact'].forEach(k => { $('#'+k).value = store.get('teo_agency_' + k); });
+setKind();
+</script>
+</body>
+</html>

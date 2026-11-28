@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ておとりあって お申し込み</title>
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+:root{
+  --bg:#fbf6f1; --card:#fff; --ink:#2b2019; --sub:#6f6055; --line:#e8dacd;
+  --accent:#d9600b; --accent-ink:#fff; --soft:#fde8d6; --err:#b3261e; --err-soft:#fbe3e1; --ok:#2f7d4a; --ok-soft:#dcefe2;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;font-size:17px;line-height:1.7;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 48px}
+header{display:flex;align-items:center;gap:8px;padding:14px 0 10px}
+header b{font-size:19px}
+header small{display:block;font-size:12px;color:var(--sub);font-weight:400}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 16px}
+.tabs button{font:inherit;font-weight:700;padding:12px 6px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button.on{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin-bottom:14px}
+h1{font-size:21px;margin:0 0 6px}
+h2{font-size:17px;margin:0 0 10px}
+p{margin:0 0 8px}
+.muted{color:var(--sub);font-size:14px}
+.field{margin:0 0 16px}
+.field>label,.field>.lbl{display:block;font-weight:700;margin-bottom:6px}
+.req{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--accent);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.hint{font-size:13px;color:var(--sub);margin:-2px 0 6px}
+input[type=text],input[type=tel],input[type=email],select,textarea{font:inherit;width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid #f6c39a;border-color:var(--accent)}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;background:#fff;cursor:pointer;font-weight:500}
+.choices input{width:20px;height:20px;accent-color:var(--accent);margin:0}
+.choices label:has(input:checked){border-color:var(--accent);background:var(--soft)}
+.evlist{display:flex;flex-direction:column;gap:8px}
+.evlist label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fff;cursor:pointer}
+.evlist label:has(input:checked){border-color:var(--accent);background:var(--soft)}
+.evlist input{width:22px;height:22px;accent-color:var(--accent);margin:3px 0 0;flex:none}
+.evlist b{display:block}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid3 .lbl{font-size:14px;font-weight:700;display:block;margin-bottom:4px}
+.summary dl{display:grid;grid-template-columns:5.5em 1fr;gap:2px 8px;margin:0 0 10px}
+.summary dt{color:var(--sub);font-size:14px}
+.summary dd{margin:0;word-break:break-all}
+.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:18px;padding:15px;border:0;border-radius:14px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn:disabled{opacity:.55}
+.btn.sub{background:var(--soft);color:var(--accent);font-size:16px;padding:11px}
+.alert{border-radius:12px;padding:12px 14px;margin-bottom:14px;font-weight:700}
+.alert.err{background:var(--err-soft);color:var(--err)}
+.alert.ok{background:var(--ok-soft);color:var(--ok)}
+.center{text-align:center}
+.spinner{width:36px;height:36px;border:4px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin:40px auto 12px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.privacy{font-size:13px;color:var(--sub);margin:4px 0 14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div><b>NPO法人 ておとりあって</b><small>お申し込み</small></div></header>
+  <div id="app"><div class="spinner"></div><p class="center muted">読み込んでいます…</p></div>
+</div>
+
+<script>
+/* ===== 設定（設定手順書のとおりに書きかえてください） ===== */
+const CONFIG = {
+  LIFF_ID: 'ここにLIFF IDを貼る',
+  API_URL: 'ここにGoogle Apps ScriptのウェブアプリURLを貼る'
+};
+/* ======================================================== */
+
+const INCOME = ['給与・パート','年金','障害年金','生活保護','児童扶養手当','失業中・無職','その他'];
+const SOURCE = ['チラシ','ホームページ','LINE','市役所・社会福祉協議会','支援機関の紹介','友人・知人の紹介','インターネット','その他'];
+const TROUBLE = ['食費','仕事','住居','子育て','今後の生活','孤独感','その他'];
+const WANT = ['食料支援','生活相談','居住支援','交流会','その他'];
+const GENDER = ['男性','女性','回答しない'];
+
+const S = { idToken: null, profile: null, events: [], tab: 'food', editProfile: false, sending: false };
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WD = '日月火水木金土';
+function fmtDate(iso){ if(!iso) return ''; const [y,m,d]=iso.split('-').map(Number); const w=new Date(Date.UTC(y,m-1,d)).getUTCDay(); return `${m}月${d}日（${WD[w]}）`; }
+function todayIso(){ const d=new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
+
+async function api(body){
+  const res = await fetch(CONFIG.API_URL, { method: 'POST', body: JSON.stringify(body) });
+  const j = await res.json();
+  if (!j.ok) throw new Error(j.error || '送信できませんでした');
+  return j;
+}
+
+function pageParam(){
+  const q = new URLSearchParams(location.search);
+  let p = q.get('p');
+  if (!p && q.get('liff.state')) p = new URLSearchParams(q.get('liff.state').replace(/^[^?]*\?/, '')).get('p');
+  return p === 'event' ? 'event' : 'food';
+}
+
+async function main(){
+  try {
+    await liff.init({ liffId: CONFIG.LIFF_ID });
+    if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
+    S.idToken = liff.getIDToken();
+    S.tab = pageParam();
+    const r = await api({ action: 'init', idToken: S.idToken });
+    S.profile = r.profile; S.events = r.events || []; S.lineName = r.lineName || '';
+    render();
+  } catch (e) {
+    $('#app').innerHTML = `<div class="alert err">${esc(e.message || '読み込めませんでした')}</div>
+      <p>時間をおいて開き直してください。うまくいかない場合は、公式LINEのチャットでお知らせください。</p>`;
+  }
+}
+
+/* ---------- 画面 ---------- */
+function render(msg){
+  const tabs = `<div class="tabs">
+    <button data-tab="food" class="${S.tab==='food'?'on':''}">食料支援の申込</button>
+    <button data-tab="event" class="${S.tab==='event'?'on':''}">イベント</button></div>`;
+  $('#app').innerHTML = tabs + (msg ? `<div class="alert err">${esc(msg)}</div>` : '') + (S.tab === 'food' ? viewFood() : viewEvent());
+  window.scrollTo(0, 0);
+}
+
+function viewDone(text){
+  $('#app').innerHTML = `<div class="card center">
+    <h1>ありがとうございました</h1>
+    <div class="alert ok">${esc(text)}</div>
+    <p class="muted">ご不明な点は、公式LINEのチャットでいつでもご相談ください。</p>
+    <button class="btn" id="closeBtn">閉じる</button></div>`;
+  $('#closeBtn').onclick = () => { try { liff.closeWindow(); } catch(e) { history.back(); } };
+  window.scrollTo(0, 0);
+}
+
+function viewFood(){
+  const first = !S.profile;
+  return `<form id="form" data-kind="food">
+  <div class="card">
+    <h1>食料支援のお申し込み</h1>
+    <p class="muted">お米・食品などをお渡ししています。受け取りの日時は、スタッフからご連絡します。</p>
+  </div>
+  ${profileBlock(true, first)}
+  <div class="card">
+    <div class="field"><label for="reason">現在の生活状況および支援が必要な理由<span class="req">必須</span></label>
+      <p class="hint">わかる範囲で大丈夫です</p>
+      <textarea id="reason" name="reason" required></textarea></div>
+    <p class="privacy">ご記入いただいた内容は、ご支援のためだけに使い、ておとりあってのスタッフ以外が見ることはありません。</p>
+    <button class="btn" type="submit">申し込む</button>
+  </div></form>`;
+}
+
+function viewEvent(){
+  const today = todayIso();
+  if (!S.events.length) {
+    return `<div class="card"><h1>イベントの申込・受付</h1><p>いま受付中のイベントはありません。</p><p class="muted">次回のご案内は公式LINEでお知らせします。</p></div>`;
+  }
+  const list = S.events.map((e, i) => `<label><input type="radio" name="eventId" value="${esc(e.id)}" ${i===0?'checked':''}>
+    <span><b>${esc(e.name)}${e.date===today?'<span class="req">本日</span>':''}</b>
+    <span class="muted" style="display:block">${esc(fmtDate(e.date))}　${esc(e.time)}<br>${esc(e.place)}</span></span></label>`).join('');
+  return `<form id="form" data-kind="event">
+  <div class="card">
+    <h1>イベントの申込・受付</h1>
+    <p class="muted">会場にお越しの方は、本日のイベントを選んで送信すると受付が完了します。</p>
+    <div class="field"><span class="lbl">参加するイベント<span class="req">必須</span></span><div class="evlist">${list}</div></div>
+  </div>
+  ${profileBlock(false, !S.profile)}
+  <div class="card">
+    <div class="field"><span class="lbl">世帯構成</span>
+      <div class="grid3">
+        <label><span class="lbl">大人</span>${numSelect('adults', 1)}</label>
+        <label><span class="lbl">子ども</span>${numSelect('children', 0)}</label>
+        <label><span class="lbl">ペット</span>${numSelect('pets', 0)}</label>
+      </div></div>
+    <div class="field"><span class="lbl">現在お困りのこと（いくつでも）</span>${checks('troubles', TROUBLE, [])}</div>
+    <div class="field"><span class="lbl">希望する支援（いくつでも）</span>${checks('wants', WANT, [])}</div>
+    <div class="field"><label for="other">その他・ご相談したいこと</label><textarea id="other" name="other" style="min-height:80px"></textarea></div>
+    <p class="privacy">ご記入いただいた内容は、ご支援のためだけに使い、ておとりあってのスタッフ以外が見ることはありません。</p>
+    <button class="btn" type="submit">送信する</button>
+  </div></form>`;
+}
+
+/** お名前・連絡先など。登録済みの人は要約を表示し、「変更する」で開く */
+function profileBlock(full, first){
+  const p = S.profile || { name: S.lineName || '' };
+  if (S.profile && !S.editProfile) {
+    return `<div class="card summary"><h2>ご登録の内容</h2>
+      <dl><dt>お名前</dt><dd>${esc(p.name)}</dd><dt>電話番号</dt><dd>${esc(p.phone||'未登録')}</dd><dt>住所</dt><dd>${esc(p.address||'未登録')}</dd></dl>
+      <button type="button" class="btn sub" id="editProfile">変更がある方はこちら</button></div>`;
+  }
+  const f = (id, label, req, type='text', hint='', attrs='') => `<div class="field"><label for="${id}">${label}${req?'<span class="req">必須</span>':''}</label>
+    ${hint?`<p class="hint">${hint}</p>`:''}<input type="${type}" id="${id}" name="${id}" value="${esc(p[id])}" ${req?'required':''} ${attrs}></div>`;
+  return `<div class="card"><h2>${first ? 'はじめての方は、お名前とご連絡先をご記入ください' : 'ご登録の内容'}</h2>
+    ${f('name','お名前（フルネーム）',true,'text','','autocomplete="name"')}
+    ${full ? f('kana','フリガナ',true) : ''}
+    ${full ? f('age','年齢',false,'text','','inputmode="numeric" style="max-width:8em"') : ''}
+    ${full ? `<div class="field"><span class="lbl">性別</span>${radios('gender', GENDER, p.gender)}</div>` : ''}
+    ${f('address','住所',full,'text','例：野々市市○○町1-2-3','autocomplete="street-address"')}
+    ${f('phone','電話番号',true,'tel','','autocomplete="tel"')}
+    ${full ? f('email','メールアドレス',false,'email','','autocomplete="email"') : ''}
+    ${full ? `<div class="field"><label for="family">同居家族</label><p class="hint">続柄・年齢をご記入ください（例：母 30歳、長男 5歳）。いない場合は「なし」</p>
+      <textarea id="family" name="family" style="min-height:70px">${esc(p.family)}</textarea></div>` : ''}
+    ${full ? `<div class="field"><span class="lbl">収入状況（いくつでも）</span>${checks('income', INCOME, p.income||[])}</div>` : ''}
+    ${full && first ? `<div class="field"><span class="lbl">ておとりあってを何でお知りになりましたか？（いくつでも）</span>${checks('source', SOURCE, p.source||[])}</div>` : ''}
+  </div>`;
+}
+
+const numSelect = (name, def) => `<select name="${name}">${Array.from({length:11},(_,n)=>`<option value="${n}" ${n===def?'selected':''}>${n===10?'10以上':n}</option>`).join('')}</select>`;
+const checks = (name, opts, on) => `<div class="choices">${opts.map(o=>`<label><input type="checkbox" name="${name}" value="${esc(o)}" ${on.includes(o)?'checked':''}>${esc(o)}</label>`).join('')}</div>`;
+const radios = (name, opts, on) => `<div class="choices">${opts.map(o=>`<label><input type="radio" name="${name}" value="${esc(o)}" ${o===on?'checked':''}>${esc(o)}</label>`).join('')}</div>`;
+
+/* ---------- 操作 ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab]');
+  if (t) { S.tab = t.dataset.tab; render(); return; }
+  if (e.target.id === 'editProfile') { S.editProfile = true; render(); }
+});
+
+document.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (S.sending) return;
+  const form = e.target, fd = new FormData(form), kind = form.dataset.kind;
+  const all = n => fd.getAll(n);
+  const v = n => (fd.get(n) || '').toString().trim();
+  // 登録済みで変更しない人は、前回の内容をそのまま送る
+  const profile = (S.profile && !S.editProfile) ? Object.assign({}, S.profile) : {
+    name: v('name'), kana: v('kana'), age: v('age'), gender: v('gender'), address: v('address'),
+    phone: v('phone'), email: v('email'), family: v('family'), income: all('income'), source: all('source')
+  };
+  const body = kind === 'food'
+    ? { action: 'food', idToken: S.idToken, profile, reason: v('reason') }
+    : { action: 'event', idToken: S.idToken, profile, eventId: v('eventId'), adults: v('adults'), children: v('children'), pets: v('pets'),
+        troubles: all('troubles'), wants: all('wants'), other: v('other') };
+  const btn = form.querySelector('button[type=submit]');
+  S.sending = true; btn.disabled = true; btn.textContent = '送信しています…';
+  try {
+    const r = await api(body);
+    viewDone(r.message);
+  } catch (err) {
+    btn.disabled = false; btn.textContent = kind === 'food' ? '申し込む' : '送信する';
+    const box = document.createElement('div'); box.className = 'alert err'; box.textContent = err.message;
+    form.prepend(box); box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } finally { S.sending = false; }
+});
+
+main();
+</script>
+</body>
+</html>
