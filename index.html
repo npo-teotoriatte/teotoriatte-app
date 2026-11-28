@@ -178,7 +178,7 @@ function viewEvent(){
   const today = todayIso();
   if (S.evSel) { const sel = S.events.find(x => x.id === S.evSel); if (sel) return viewEventForm(sel); }
   if (!S.events.length) {
-    return `<div class="card"><h1>イベントのご案内</h1><p>近日のイベントはありません。</p><p class="muted">次回のご案内は公式LINEでお知らせします。</p></div>`;
+    return `${eventIntro()}<div class="card"><p>現在ご案内できるイベントはありません。</p><p class="muted">次回のご案内は公式LINEでお知らせします。</p></div>`;
   }
   const cards = S.events.map(e => {
     const isToday = e.date === today, pre = e.mode === '事前申込あり';
@@ -193,7 +193,25 @@ function viewEvent(){
       <p class="evwhen">${esc(fmtDate(e.date))}　${esc(e.time)}<br><span class="muted">${esc(e.place)}</span></p>
       <div class="evbtns">${flyer}${action}</div></div>`;
   }).join('');
-  return `<div class="card"><h1>イベントのご案内</h1><p class="muted">内容はチラシでご確認ください。当日は会場のQRコードからも受付できます。</p></div>${cards}`;
+  return `${eventIntro()}${cards}`;
+}
+
+/** イベントのご案内の説明文（文章を変えるときはここを書き換えます） */
+function eventIntro(){
+  return `<div class="card intro">
+    <h1>イベントのご案内</h1>
+    <p>ておとりあってでは、生活にお困りの方や、悩みごとを相談されたい方のためのイベントを開催しています。</p>
+    <h2>【ご参加の前にご確認ください】</h2>
+    <ul>
+      <li>お申し込みは不要です。当日、直接会場へお越しください。<br>
+        （「事前申込受付中」と表示されたイベントのみ、事前のお申し込みをお願いいたします。）</li>
+      <li>会場では受付をお願いしております。会場に掲示しているQRコードを読み取るか、開催当日にこの画面に表示される「受付する」ボタンから受付してください。</li>
+      <li>お米などの配布品は数に限りがあります。生活にお困りの方を優先させていただきますので、ご理解とご協力をお願いいたします。</li>
+      <li>イベントの内容や持ち物などは「チラシを見る」からご確認ください。</li>
+      <li>次回以降のイベントは、決まりしだい公式LINEでお知らせいたします。</li>
+    </ul>
+    <p class="small">※受付でご入力いただいた情報は、イベントの運営と支援のためにのみ使用します<br>※個人情報は厳重に管理し、ご本人の許可なく第三者に提供することはありません</p>
+  </div>`;
 }
 
 /** 選んだイベントの受付（当日）・事前申込フォーム */
