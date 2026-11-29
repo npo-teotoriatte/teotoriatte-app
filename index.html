@@ -132,8 +132,8 @@ async function main(){
 /* ---------- 画面 ---------- */
 function render(msg){
   const tabs = `<div class="tabs">
-    <button data-tab="event" class="${S.tab==='event'?'on':''}">イベント案内</button>
-    <button data-tab="food" class="${S.tab==='food'?'on':''}">食料支援の申込</button></div>`;
+    <button data-tab="food" class="${S.tab==='food'?'on':''}">食料支援の申込</button>
+    <button data-tab="event" class="${S.tab==='event'?'on':''}">イベント案内</button></div>`;
   $('#app').innerHTML = tabs + (msg ? `<div class="alert err">${esc(msg)}</div>` : '') + (S.tab === 'food' ? viewFood() : viewEvent());
   window.scrollTo(0, 0);
 }
